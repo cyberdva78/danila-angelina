@@ -206,11 +206,9 @@ footer{text-align:center;padding:40px;font-size:.78rem;color:var(--ink3);letter-
 </div>
 
 <script>
-/* ⚙️════════ ДАННЫЕ БОТА ВК ════════ */
-const VK_TOKEN = 'vk1.a.Lkhm07VYl7mlGS7AQZu6apgcdT4kXHjizQtTMSBnLK2xDtcQF58y5v2ARygu7wBpyYOHbFrwpTtyV39lpe_eRWi4wWyKTPbyPxL9I2Bv4-CBC7ylBckccfReXM02TWOkjSvqWn4KYCBAcw2rjXRbuDJ0NlzlwuNCpd6KLGf2DrEopxzoW5GL22s76-SywLmgufS21KjWjrJh7GWwBkmnAQ';
-const VK_NOTIFY_USER_ID = 292435588;   // ваш личный ID (куда бот шлёт анкету)
-const VK_GROUP_ID = 244212664;         // ID сообщества
-/* ⚙️════════════════════════════════ */
+const VK_NOTIFY_USER_ID = 292435588;
+const VK_GROUP_ID = 244212664;
+const WORKER = "https://wedding-weld-two-57.vercel.app/api/send";
 
 const io = new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.a-up,.a-l,.a-r,.a-in').forEach(el=>io.observe(el));
@@ -240,23 +238,9 @@ function buildMsg(){
   return '💍 АНКЕТА НА СВАДЬБУ (Данила & Ангелина)\n━━━━━━━━━━━━━━━━━━\n👤 Имя: '+name+'\n✅ Присутствие: '+(att?att.value:'—')+'\n👥 Спутник/ца: '+plus+'\n🍷 Напитки: '+drinks+'\n🍽 Еда: '+food+'\n🏠 Помощь с жильём: '+home+'\n📅 26.08.2027 · Псков, ул. Детская, 2';
 }
 
-// отправка через несколько CORS-прокси: берём тот, что реально достучался до ВК
 async function sendViaVk(msg){
-  const params=new URLSearchParams({access_token:VK_TOKEN,v:'5.199',random_id:Math.floor(Math.random()*1e9),peer_id:VK_NOTIFY_USER_ID,message:msg});
-  const vkUrl='https://api.vk.com/method/messages.send?'+params.toString();
-  const proxies=[
-    u=>'https://corsproxy.io/?url='+encodeURIComponent(u),
-    u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
-    u=>'https://api.codetabs.com/v1/proxy/?quest='+encodeURIComponent(u),
-  ];
-  const call=async make=>{
-    const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),9000);
-    const r=await fetch(make(vkUrl),{signal:ctrl.signal});clearTimeout(t);
-    const txt=await r.text();let j;try{j=JSON.parse(txt);}catch{throw new Error('proxy-blocked');}
-    if(j.response===undefined&&j.error===undefined)throw new Error('proxy-blocked');
-    return j;
-  };
-  return await Promise.any(proxies.map(call));
+  const r = await fetch(WORKER + "?peer_id=" + VK_NOTIFY_USER_ID + "&message=" + encodeURIComponent(msg));
+  return await r.json();
 }
 
 document.getElementById('rsvpForm').addEventListener('submit',async e=>{
@@ -268,21 +252,18 @@ document.getElementById('rsvpForm').addEventListener('submit',async e=>{
     const res=await sendViaVk(msg);
     if(res.response){
       note.className='note ok';note.style.display='block';
-      note.innerHTML='✓ Спасибо, '+document.getElementById('fName').value.trim()+'! Анкета отправлена молодожёнам в ВКонтакте.';
+      note.innerHTML='✓ Спасибо, '+document.getElementById('fName').value.trim()+'! Ваш ответ отправлен молодожёнам в ВКонтакте.';
       e.target.reset();note.scrollIntoView({behavior:'smooth',block:'center'});
     }else{
-      // ВК ответил ошибкой (например, владелец не писал в сообщество)
       const code=res.error?.error_code, em=res.error?.error_msg;
-      note.className='note err';note.style.display='block';
-      note.innerHTML='⚠ ВК вернул ошибку '+code+': '+em+'<br>Скорее всего, владелец ещё не написал в сообщество — <a href="https://vk.com/write-'+VK_GROUP_ID+'" target="_blank">напишите туда одно сообщение</a> и попробуйте снова. Анкета скопирована — можно вставить вручную.';
       try{await navigator.clipboard.writeText(msg);}catch(_){}
+      note.className='note err';note.style.display='block';
+      note.innerHTML='⚠ ВК вернул ошибку '+code+': '+em+'. Анкета скопирована — <a href="https://vk.com/im?sel_ce=-'+VK_GROUP_ID+'" target="_blank">откройте диалог</a> и вставьте (Ctrl+V).';
     }
   }catch(err){
-    // ни один прокси не достучался (чаще всего — сайт открыт локально file://)
     try{await navigator.clipboard.writeText(msg);}catch(_){}
     note.className='note warn';note.style.display='block';
-    note.innerHTML='Автоотправка не сработала (обычно из‑за того, что сайт открыт как локальный файл). Анкета <b>скопирована</b> — откройте диалог и вставьте (Ctrl+V).<br><a href="https://vk.com/im?sel_ce=-'+VK_GROUP_ID+'" target="_blank">Открыть диалог с сообществом →</a>';
-    window.open('https://vk.com/im?sel_ce=-'+VK_GROUP_ID,'_blank');
+    note.innerHTML='Автоотправка не сработала. Анкета <b>скопирована</b> — <a href="https://vk.com/im?sel_ce=-'+VK_GROUP_ID+'" target="_blank">откройте диалог</a> и вставьте (Ctrl+V).';
   }
   btn.disabled=false;btn.textContent='Подтвердить';
 });
