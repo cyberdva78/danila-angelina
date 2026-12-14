@@ -10,10 +10,20 @@
 <style>
 :root{--bg1:#e6eaf0;--ink:#2c3a52;--ink2:#4a5568;--ink3:#718096;--accent:#5c6b8a;--accent2:#46536e;--serif:'Cormorant Garamond',serif;--script:'Great Vibes',cursive;--sans:'Montserrat',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);overflow-x:hidden;background:var(--bg1);position:relative}
-body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
-body::before{background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.55) 38%,transparent 55%),linear-gradient(200deg,transparent 55%,rgba(255,255,255,.4) 72%,transparent 88%)}
-body::after{background:linear-gradient(70deg,transparent 60%,rgba(180,190,210,.25) 78%,transparent 92%)}
+body{font-family:var(--sans);color:var(--ink);overflow-x:hidden;background:#eef1f6;position:relative}
+/* ── плавающий динамичный фон ── */
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;background:
+  radial-gradient(40% 50% at 20% 25%,rgba(137,184,212,.45),transparent 60%),
+  radial-gradient(45% 55% at 80% 20%,rgba(91,188,180,.35),transparent 60%),
+  radial-gradient(50% 60% at 70% 80%,rgba(201,184,150,.4),transparent 60%),
+  radial-gradient(45% 55% at 25% 75%,rgba(92,107,138,.3),transparent 60%),
+  linear-gradient(135deg,#eef1f6,#e6eaf0);
+  filter:blur(20px);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(3%,-2%) scale(1.06)}100%{transform:translate(-2%,3%) scale(1.03)}}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.6) 45%,transparent 60%);
+  animation:sheen 9s ease-in-out infinite}
+@keyframes sheen{0%,100%{transform:translateX(-30%)}50%{transform:translateX(30%)}}
 .wrap{position:relative;z-index:1}section{max-width:1180px;margin:0 auto;padding:110px 24px;position:relative}
 .script{font-family:var(--script);font-weight:400}.up{text-transform:uppercase;letter-spacing:4px;font-size:.72rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 38px;border-radius:50px;font-family:var(--sans);font-size:.85rem;font-weight:500;text-decoration:none;cursor:pointer;border:none;transition:.3s}
@@ -22,6 +32,10 @@ body::after{background:linear-gradient(70deg,transparent 60%,rgba(180,190,210,.2
 .a-up,.a-l,.a-r,.a-in{opacity:0;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .a-up{transform:translateY(45px)}.a-l{transform:translateX(-50px)}.a-r{transform:translateX(50px)}.a-in{transform:scale(.94)}
 .a-up.v,.a-l.v,.a-r.v,.a-in.v{opacity:1;transform:none}
+/* ── CSS-арт вместо фото ── */
+.art{position:relative;overflow:hidden;background:linear-gradient(160deg,#cdd7e6,#9fb0cc 60%,#7e93b6);box-shadow:inset 0 0 60px rgba(44,58,82,.18)}
+.art::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 30%,rgba(255,255,255,.5),transparent 70%);mix-blend-mode:screen}
+.art .tag{position:absolute;left:18px;bottom:16px;color:rgba(255,255,255,.92);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;z-index:2;text-shadow:0 1px 8px rgba(44,58,82,.4)}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px}
 .hero .lbl{color:var(--ink3);margin-bottom:70px;animation:fd .9s .2s both}
 .hero .sc{font-size:2.2rem;color:var(--ink2);margin-bottom:14px;animation:fu 1s .5s both}
@@ -44,8 +58,7 @@ body::after{background:linear-gradient(70deg,transparent 60%,rgba(180,190,210,.2
 .cal span{font-size:.85rem;color:var(--ink2);width:38px;height:38px;display:flex;align-items:center;justify-content:center;margin:0 auto;border-radius:50%}
 .cal span.hi{background:var(--ink);color:#fff;font-weight:500}
 .venue{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.venue__img{width:100%;max-width:440px;aspect-ratio:3/4;border-radius:220px 220px 18px 18px;overflow:hidden;box-shadow:0 30px 60px rgba(44,58,82,.12);margin:0 auto;background:linear-gradient(160deg,#cfd6e4,#9fb0cc)}
-.venue__img img{width:100%;height:100%;object-fit:cover}
+.venue__img{width:100%;max-width:440px;aspect-ratio:3/4;border-radius:220px 220px 18px 18px;margin:0 auto}
 .venue__i h2{font-family:var(--serif);font-size:3rem;margin-bottom:6px}.venue__i .script{font-size:2rem;color:var(--accent);margin-bottom:26px}
 .venue__i .ad{font-size:.92rem;color:var(--ink2);line-height:1.9;margin-bottom:38px;font-weight:300}.venue__i .bt{display:flex;gap:18px;flex-wrap:wrap}
 .timing{text-align:center}.timing h2{font-family:var(--serif);font-size:3rem}.timing .script{font-size:2rem;color:var(--accent);margin:6px 0 70px}
@@ -65,8 +78,7 @@ body::after{background:linear-gradient(70deg,transparent 60%,rgba(180,190,210,.2
 .dc__g{display:grid;grid-template-columns:1fr 1fr;gap:60px;text-align:left}
 .dc__g h3{font-size:.82rem;letter-spacing:3px;text-transform:uppercase;color:var(--ink2);margin-bottom:24px;font-weight:400}
 .dc__g .gal{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.dc__g .gal img{width:100%;height:170px;object-fit:cover;border-radius:10px;box-shadow:0 12px 28px rgba(44,58,82,.1);transition:.3s;background:linear-gradient(160deg,#dfe4ec,#b9c4d6)}
-.dc__g .gal img:hover{transform:scale(1.04)}
+.dc__g .gal .art{height:170px;border-radius:10px}
 .cd{text-align:center}.cd h2{font-family:var(--serif);font-size:3rem}.cd .script{font-size:2rem;color:var(--accent);margin:6px 0 50px}
 .cd__grid{display:flex;justify-content:center;gap:46px;flex-wrap:wrap}
 .cd__b{text-align:center}.cd__b b{font-family:var(--serif);font-weight:400;font-size:4rem;display:block;line-height:1;min-width:84px}
@@ -96,8 +108,7 @@ body::after{background:linear-gradient(70deg,transparent 60%,rgba(180,190,210,.2
 .fin .top{font-size:.85rem;color:var(--ink2);line-height:1.8;margin-bottom:24px}
 .fin h2{font-family:var(--serif);font-size:clamp(2.4rem,7vw,4.5rem);margin-bottom:40px}
 .fin h2 .amp{font-style:italic;font-weight:300;color:var(--accent);font-size:.6em;margin:0 12px}
-.fin__img{width:100%;max-width:420px;aspect-ratio:3/4;border-radius:220px 220px 18px 18px;overflow:hidden;box-shadow:0 30px 60px rgba(44,58,82,.14);background:linear-gradient(160deg,#dfe4ec,#aab6cc)}
-.fin__img img{width:100%;height:100%;object-fit:cover}
+.fin__img{width:100%;max-width:420px;aspect-ratio:3/4;border-radius:220px 220px 18px 18px}
 footer{text-align:center;padding:40px;font-size:.78rem;color:var(--ink3);letter-spacing:2px}
 .note{display:none;margin-top:18px;padding:16px;border-radius:12px;font-size:.88rem;line-height:1.7}
 .note.ok{background:#d4edda;color:#155724}.note.warn{background:#fff3cd;color:#856404}
@@ -128,7 +139,7 @@ footer{text-align:center;padding:40px;font-size:.78rem;color:var(--ink3);letter-
       <span>30</span><span>31</span></div></div>
 </section>
 <section class="venue">
-  <div class="venue__img a-l"><img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" alt="Место проведения"></div>
+  <div class="venue__img art a-l"><span class="tag">Дворец бракосочетания</span></div>
   <div class="venue__i a-r"><h2>Место проведения</h2><p class="script">Save the place!</p>
     <p class="ad">Дворец бракосочетания города Псков,<br>ул. Детская, д. 2</p>
     <div class="bt"><a class="btn btn--p" target="_blank" href="https://yandex.ru/maps/25/pskov/house/detskaya_ulitsa_2/ZkEYdQRiSEcAQFttfXRwc3hlYg==/?ll=28.332170%2C57.812463&utm_source=share&z=17">Как добраться</a>
@@ -149,11 +160,15 @@ footer{text-align:center;padding:40px;font-size:.78rem;color:var(--ink3);letter-
   <div class="pal a-up"><i style="background:#89b8d4"></i><i style="background:#1a2d4a"></i><i style="background:#5bbcb4"></i><i style="background:#f5f0e8"></i><i style="background:#c9b896"></i></div>
   <div class="dc__g">
     <div class="a-l"><h3>01 / Ladies</h3><div class="gal">
-      <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=400&q=80" alt=""><img src="https://images.unsplash.com/photo-1566173107679-28582dbb485e?auto=format&fit=crop&w=400&q=80" alt="">
-      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&q=80" alt=""><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=400&q=80" alt=""></div></div>
+      <div class="art" style="background:linear-gradient(150deg,#89b8d4,#5c6b8a)"><span class="tag">Платья</span></div>
+      <div class="art" style="background:linear-gradient(150deg,#f5f0e8,#c9b896)"><span class="tag">Оттенки</span></div>
+      <div class="art" style="background:linear-gradient(150deg,#5bbcb4,#1a2d4a)"><span class="tag">Акценты</span></div>
+      <div class="art" style="background:linear-gradient(150deg,#c9b896,#89b8d4)"><span class="tag">Ткани</span></div></div></div>
     <div class="a-r"><h3>02 / Gents</h3><div class="gal">
-      <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=400&q=80" alt=""><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="">
-      <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=400&q=80" alt=""><img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=400&q=80" alt=""></div></div>
+      <div class="art" style="background:linear-gradient(150deg,#1a2d4a,#5c6b8a)"><span class="tag">Костюмы</span></div>
+      <div class="art" style="background:linear-gradient(150deg,#4a5568,#89b8d4)"><span class="tag">Рубашки</span></div>
+      <div class="art" style="background:linear-gradient(150deg,#5bbcb4,#2c3a52)"><span class="tag">Галстуки</span></div>
+      <div class="art" style="background:linear-gradient(150deg,#c9b896,#46536e)"><span class="tag">Детали</span></div></div></div>
   </div>
 </section>
 <section class="cd">
@@ -201,7 +216,7 @@ footer{text-align:center;padding:40px;font-size:.78rem;color:var(--ink3);letter-
 <section class="fin">
   <p class="top a-up">До скорой встречи!<br>С любовью</p>
   <h2 class="a-up">Данила <span class="amp">&</span> Ангелина</h2>
-  <div class="fin__img a-in"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="Данила и Ангелина"></div>
+  <div class="fin__img art a-in"><span class="tag">Данила & Ангелина</span></div>
 </section>
 <footer>Данила & Ангелина · 26.08.2027</footer>
 </div>
@@ -250,7 +265,6 @@ function buildMsg(){
   return '💍 АНКЕТА НА СВАДЬБУ (Данила & Ангелина)\n━━━━━━━━━━━━━━━━━━\n👤 Имя: '+name+'\n✅ Присутствие: '+(att?att.value:'—')+'\n👥 Спутник/ца: '+plus+'\n🍷 Напитки: '+drinks+'\n🍽 Еда: '+food+'\n🏠 Помощь с жильём: '+home+'\n📅 26.08.2027 · Псков, ул. Детская, 2';
 }
 
-// прямая отправка в VK через form-POST в скрытый iframe — БЕЗ прокси и БЕЗ CORS
 function vkSend(pid,msg){
   return new Promise((resolve)=>{
     const f=document.getElementById('vkPost'), fr=document.getElementById('vkframe');
@@ -258,9 +272,10 @@ function vkSend(pid,msg){
     document.getElementById('p_rand').value=String(Math.floor(Math.random()*1e9));
     document.getElementById('p_peer').value=pid;
     document.getElementById('p_msg').value=msg;
-    fr.onload=()=>{try{resolve(JSON.parse(fr.contentDocument.body.textContent));}catch(e){resolve({ok:true});}};
+    let done=false;
+    fr.onload=()=>{if(done)return;done=true;try{resolve(JSON.parse(fr.contentDocument.body.textContent));}catch(e){resolve({ok:true});}};
     f.submit();
-    setTimeout(()=>resolve({ok:true}),1500); // страховка на случай если onload не сработает
+    setTimeout(()=>{if(!done){done=true;resolve({ok:true});}},2000);
   });
 }
 
@@ -283,12 +298,6 @@ document.getElementById('rsvpForm').addEventListener('submit',async e=>{
     note.innerHTML='⚠ Не удалось отправить ('+(lastErr?.error_code||'')+' '+(lastErr?.error_msg||'')+'). Анкета скопирована — <a href="https://vk.com/im?sel_ce=-'+VK_GROUP_ID+'" target="_blank">откройте диалог</a> и вставьте (Ctrl+V).';
   }
   btn.disabled=false;btn.textContent='Подтвердить';
-});
-
-// graceful fallback для картинок, если unsplash не грузится в сети гостя
-document.querySelectorAll('img').forEach(i=>{
-  const fix=()=>{if(!i.naturalWidth){i.style.opacity='0';}};
-  i.addEventListener('error',fix);
 });
 </script>
 </body>
