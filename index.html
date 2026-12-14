@@ -6,7 +6,7 @@
 <title>Данила & Ангелина — Приглашение на свадьбу</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&family=Marck+Script&display=swap" rel="stylesheet">
 <style>
 :root{--bg1:#eef1f6;--ink:#2c3a52;--ink2:#4a5568;--ink3:#718096;--accent:#5c6b8a;--accent2:#46536e;--serif:'Cormorant Garamond',serif;--script:'Great Vibes',cursive;--sans:'Montserrat',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
@@ -50,30 +50,129 @@ body{font-family:var(--sans);color:var(--ink);overflow-x:hidden;background:#eef1
 .venue__i h2{font-family:var(--serif);font-size:3rem;margin-bottom:6px}.venue__i .script{font-size:2rem;color:var(--accent);margin-bottom:26px}
 .venue__i .ad{font-size:.92rem;color:var(--ink2);line-height:1.9;margin-bottom:38px;font-weight:300}.venue__i .bt{display:flex;gap:18px;flex-wrap:wrap}
 
-/* ===== ТАЙМИНГ (заменено) ===== */
+/* ===== ТАЙМИНГ: одна точка на кривой ===== */
 .timing{text-align:center}
-.timing h2{font-family:var(--serif);font-size:3rem}
-.timing .script{font-size:2rem;color:var(--accent);margin:6px 0 70px}
+.timing h2{font-family:var(--serif);font-size:3rem;font-weight:400;margin-bottom:4px;letter-spacing:1px}
+.timing .script{
+  font-family:'Marck Script',cursive;
+  font-size:2.2rem;
+  color:var(--accent);
+  margin:4px 0 70px;
+  font-style:normal;
+}
 
-.timeline{position:relative;max-width:760px;margin:0 auto;padding:20px 0}
-.timeline-line{position:absolute;left:50%;top:0;transform:translateX(-50%);width:200px;height:100%;z-index:0;pointer-events:none}
-.timeline-line path{stroke:#4a5568;stroke-width:1.2;fill:none;opacity:.55}
+.timeline{
+  position:relative;
+  max-width:760px;
+  margin:0 auto;
+  padding:20px 0;
+}
 
-.timeline-item{position:relative;display:flex;align-items:center;width:50%;min-height:190px;padding:10px 0;z-index:1}
-.timeline-item--left{justify-content:flex-end;text-align:right;padding-right:55px;margin-left:0}
-.timeline-item--right{justify-content:flex-start;text-align:left;padding-left:55px;margin-left:50%}
+.timeline-line{
+  position:absolute;
+  left:50%;
+  top:0;
+  transform:translateX(-50%);
+  width:200px;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+  overflow:visible;
+}
+.timeline-line path{
+  stroke:#8a94a6;
+  stroke-width:1;
+  fill:none;
+}
 
-.timeline-content{max-width:240px}
-.timeline-icon{width:64px;height:64px;margin-bottom:12px;opacity:.75}
+.timeline-item{
+  position:relative;
+  display:flex;
+  align-items:center;
+  width:50%;
+  min-height:200px;
+  padding:10px 0;
+  z-index:1;
+}
+.timeline-item--left{
+  justify-content:flex-end;
+  text-align:right;
+  padding-right:70px;
+  margin-left:0;
+}
+.timeline-item--right{
+  justify-content:flex-start;
+  text-align:left;
+  padding-left:70px;
+  margin-left:50%;
+}
+
+.timeline-content{max-width:230px}
+.timeline-icon{
+  width:78px;
+  height:78px;
+  margin-bottom:14px;
+  opacity:.85;
+}
 .timeline-item--left .timeline-icon{margin-left:auto}
-.timeline-icon svg{width:100%;height:100%;stroke:var(--ink);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.timeline-icon img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+.timeline-time{
+  font-family:var(--serif);
+  font-size:2.1rem;
+  font-weight:400;
+  color:var(--ink);
+  letter-spacing:1px;
+}
+.timeline-desc{
+  font-family:var(--sans);
+  font-size:.8rem;
+  color:var(--ink3);
+  font-weight:300;
+  margin-top:4px;
+  line-height:1.4;
+}
 
-.timeline-time{font-family:var(--serif);font-size:2.1rem;color:var(--ink)}
-.timeline-desc{font-size:.82rem;color:var(--ink2);font-weight:300;margin-top:4px}
+.timeline-dot{
+  position:absolute;
+  left:50%;
+  top:0;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--ink);
+  transform:translate(-50%,-50%);
+  z-index:5;
+  pointer-events:none;
+}
 
-.timeline-dot{position:absolute;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;background:var(--ink);z-index:2}
-.timeline-item--left .timeline-dot{right:-4.5px}
-.timeline-item--right .timeline-dot{left:-4.5px}
+@media(max-width:820px){
+  .std,.venue,.rsvp,.dc__g{grid-template-columns:1fr;gap:46px}
+  .venue__i{text-align:center}.venue__i .bt{justify-content:center}
+  .timeline-line{width:120px}
+  .timeline-item{width:100%;min-height:150px}
+  .timeline-item--left,
+  .timeline-item--right{
+    justify-content:center;text-align:center;
+    padding:10px 20px;margin-left:0;
+  }
+  .timeline-item--left .timeline-icon{margin-left:auto;margin-right:auto}
+  .timeline-icon{width:54px;height:54px}
+  .timeline-time{font-size:1.6rem}
+  .timeline-dot{display:none}
+  .cd__grid{gap:24px}.cd__b b{font-size:2.6rem}section{padding:80px 20px}
+  .gallery-container{max-width:500px;height:540px}
+  .fig-center{height:300px}
+  .fig-left-top,.fig-right-top,.fig-left-bottom,.fig-right-bottom{height:200px}
+  .fig-left-top{left:calc(50% - 160px);top:calc(50% - 200px)}
+  .fig-right-top{left:calc(50% + 40px);top:calc(50% - 200px)}
+  .fig-left-bottom{left:calc(50% - 160px);top:calc(50% + 100px)}
+  .fig-right-bottom{left:calc(50% + 40px);top:calc(50% + 100px)}
+}
 /* ===== /ТАЙМИНГ ===== */
 
 .dc{text-align:center}.dc h2{font-family:var(--serif);font-size:3rem}
@@ -132,27 +231,6 @@ footer{text-align:center;padding:40px;font-size:.78rem;color:var(--ink3);letter-
 .lb img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);cursor:default}
 .lb .x{position:absolute;top:20px;right:28px;color:#fff;font-size:2rem;cursor:pointer;background:rgba(255,255,255,.15);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s}
 .lb .x:hover{background:rgba(255,255,255,.3)}
-@media(max-width:820px){
-  .std,.venue,.rsvp,.dc__g{grid-template-columns:1fr;gap:46px}
-  .venue__i{text-align:center}.venue__i .bt{justify-content:center}
-  /* адаптив тайминга */
-  .timeline{max-width:100%}
-  .timeline-line{width:120px}
-  .timeline-item{width:100%;min-height:150px}
-  .timeline-item--left,.timeline-item--right{justify-content:center;text-align:center;padding:10px 20px;margin-left:0}
-  .timeline-item--left .timeline-icon{margin-left:auto;margin-right:auto}
-  .timeline-dot{display:none}
-  .timeline-icon{width:48px;height:48px}
-  .timeline-time{font-size:1.6rem}
-  .cd__grid{gap:24px}.cd__b b{font-size:2.6rem}section{padding:80px 20px}
-  .gallery-container{max-width:500px;height:540px}
-  .fig-center{height:300px}
-  .fig-left-top,.fig-right-top,.fig-left-bottom,.fig-right-bottom{height:200px}
-  .fig-left-top{left:calc(50% - 160px);top:calc(50% - 200px)}
-  .fig-right-top{left:calc(50% + 40px);top:calc(50% - 200px)}
-  .fig-left-bottom{left:calc(50% - 160px);top:calc(50% + 100px)}
-  .fig-right-bottom{left:calc(50% + 40px);top:calc(50% + 100px)}
-}
 </style>
 </head>
 <body>
@@ -188,51 +266,68 @@ footer{text-align:center;padding:40px;font-size:.78rem;color:var(--ink3);letter-
     <button class="btn btn--o" id="calBtn">В календарь</button></div></div>
 </section>
 
-<!-- ===== ТАЙМИНГ (заменено) ===== -->
+<!-- ===== ТАЙМИНГ ===== -->
 <section class="timing">
-  <h2 class="a-up">Тайминг</h2><p class="script a-up">Один прекрасный день</p>
-  <div class="timeline">
+  <h2 class="a-up">Тайминг</h2>
+  <p class="script a-up">Один прекрасный день</p>
 
+  <div class="timeline" id="timeline">
+
+    <!-- 14:00 — церковь -->
     <div class="timeline-item timeline-item--left a-up">
       <div class="timeline-content">
-        <div class="timeline-icon"><svg viewBox="0 0 64 64"><path d="M32 6v8M26 14h12M22 14v26h20V14M22 40l-4 14h32l-4-14M30 26v10M34 26v10M26 50h12"/></svg></div>
+        <div class="timeline-icon">
+          <img src="images/icon-chapel.svg" alt="Церковь">
+        </div>
         <div class="timeline-time">14:00</div>
         <div class="timeline-desc">Сбор гостей</div>
       </div>
-      <span class="timeline-dot"></span>
     </div>
 
+    <!-- 14:30 — кольца -->
     <div class="timeline-item timeline-item--right a-up">
-      <span class="timeline-dot"></span>
       <div class="timeline-content">
-        <div class="timeline-icon"><svg viewBox="0 0 64 64"><circle cx="24" cy="38" r="12"/><circle cx="40" cy="38" r="12"/><path d="M24 26c0-4 4-8 8-8s8 4 8 8"/></svg></div>
+        <div class="timeline-icon">
+          <img src="images/icon-wedding-rings.svg" alt="Кольца">
+        </div>
         <div class="timeline-time">14:30</div>
         <div class="timeline-desc">Церемония регистрации</div>
       </div>
     </div>
 
+    <!-- 17:00 — банкет -->
     <div class="timeline-item timeline-item--left a-up">
       <div class="timeline-content">
-        <div class="timeline-icon"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="44" rx="20" ry="8"/><path d="M12 44v-8c0-8 8-12 20-12s20 4 20 12v8M28 20v4M36 20v4M32 18v6"/></svg></div>
+        <div class="timeline-icon">
+          <img src="images/icon-dinner-table.svg" alt="Банкет">
+        </div>
         <div class="timeline-time">17:00</div>
         <div class="timeline-desc">Банкет на базе отдыха Калацкое</div>
       </div>
-      <span class="timeline-dot"></span>
     </div>
 
+    <!-- 23:00 — машина -->
     <div class="timeline-item timeline-item--right a-up">
-      <span class="timeline-dot"></span>
       <div class="timeline-content">
-        <div class="timeline-icon"><svg viewBox="0 0 64 64"><path d="M12 40v-8c0-4 4-8 8-8h24c4 0 8 4 8 8v8h4v8H8v-8zM20 48a4 4 0 100-8 4 4 0 000 8zM44 48a4 4 0 100-8 4 4 0 000 8zM16 32h12v8H16zM36 32h12v8H36z"/></svg></div>
+        <div class="timeline-icon">
+          <img src="images/icon-wedding-car.svg" alt="Машина">
+        </div>
         <div class="timeline-time">23:00</div>
         <div class="timeline-desc">Завершение вечера</div>
       </div>
     </div>
 
+    <!-- Кривая -->
     <svg class="timeline-line" viewBox="0 0 200 900" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M100,0 C100,80 60,120 60,200 C60,280 140,320 140,400
-               C140,480 60,520 60,600 C60,680 140,720 140,800 C140,860 100,900 100,900"/>
+      <path d="M100,0
+               C100,80 60,120 60,200
+               C60,280 140,320 140,400
+               C140,480 60,520 60,600
+               C60,680 140,720 140,800
+               C140,860 100,900 100,900"/>
     </svg>
+
+    <span class="timeline-dot" id="timelineDot"></span>
 
   </div>
 </section>
@@ -365,6 +460,75 @@ document.getElementById('rsvpForm').addEventListener('submit',async e=>{e.preven
   if(ok>0){note.className='note ok';note.style.display='block';note.innerHTML='✓ Спасибо, '+document.getElementById('fName').value.trim()+'! Ваш ответ отправлен молодожёнам в ВКонтакте.';e.target.reset();note.scrollIntoView({behavior:'smooth',block:'center'});}
   else{try{await navigator.clipboard.writeText(msg);}catch(_){}note.className='note warn';note.style.display='block';note.innerHTML='⚠ Не удалось отправить ('+(lastErr?.error_code||'')+' '+(lastErr?.error_msg||'')+'). Анкета скопирована — <a href="https://vk.com/im?sel_ce=-'+VK_GROUP_ID+'" target="_blank">откройте диалог</a> и вставьте (Ctrl+V).';}
   btn.disabled=false;btn.textContent='Подтвердить';});
+
+/* ── Точка на кривой тайминга: движется при прокрутке ── */
+(function(){
+  const tl  = document.getElementById('timeline');
+  const dot = document.getElementById('timelineDot');
+  if(!tl || !dot) return;
+
+  const SEGMENTS = [
+    [[100,0],[100,80],[60,120],[60,200]],
+    [[60,200],[60,280],[140,320],[140,400]],
+    [[140,400],[140,480],[60,520],[60,600]],
+    [[60,600],[60,680],[140,720],[140,800]],
+    [[140,800],[140,860],[100,900],[100,900]]
+  ];
+
+  function cubic(p0,c1,c2,p3,t){
+    const u = 1 - t;
+    return {
+      x: u*u*u*p0[0] + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*p3[0],
+      y: u*u*u*p0[1] + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*p3[1]
+    };
+  }
+
+  function pointAt(t){
+    t = Math.min(Math.max(t, 0), 1);
+    const n = SEGMENTS.length;
+    const f = t * n;
+    const i = Math.min(Math.floor(f), n - 1);
+    const local = f - i;
+    const [p0,c1,c2,p3] = SEGMENTS[i];
+    return cubic(p0,c1,c2,p3,local);
+  }
+
+  function update(){
+    const rect = tl.getBoundingClientRect();
+    const vh   = window.innerHeight;
+
+    const start = vh * 0.85;
+    const end   = vh * 0.15;
+    const total = rect.height + (start - end);
+    let raw = (start - rect.top) / total;
+    const t = Math.min(Math.max(raw, 0), 1);
+
+    const pt = pointAt(t);
+
+    const svg = tl.querySelector('.timeline-line');
+    const svgRect = svg.getBoundingClientRect();
+
+    const scaleX = svgRect.width  / 200;
+    const scaleY = svgRect.height / 900;
+
+    const cx     = rect.width / 2;
+    const leftPx = cx + (pt.x - 100) * scaleX;
+    const topPx  = pt.y * scaleY;
+
+    dot.style.left = leftPx + 'px';
+    dot.style.top  = topPx  + 'px';
+  }
+
+  let raf = null;
+  function onScroll(){
+    if(raf) return;
+    raf = requestAnimationFrame(()=>{ update(); raf = null; });
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  update();
+})();
 </script>
 </body>
 </html>
