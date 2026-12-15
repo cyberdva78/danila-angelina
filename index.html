@@ -218,10 +218,14 @@ footer{text-align:center;padding:40px;font-size:.78rem;color:var(--ink3);letter-
 .lb .x{position:absolute;top:20px;right:28px;color:#fff;font-size:2rem;cursor:pointer;background:rgba(255,255,255,.15);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.2s}
 .lb .x:hover{background:rgba(255,255,255,.3)}
 
-/* Принудительно светлая тема даже при prefers-color-scheme: dark */
+/* Принудительно светлая тема даже при prefers-color-scheme: dark.
+   Фон задаём только html, body остаётся прозрачным, чтобы не перекрывать видео. */
 @media (prefers-color-scheme: dark) {
-  html, body {
+  html {
     background: #eef1f6 !important;
+  }
+  body {
+    background: transparent !important;
     color: #2c3a52 !important;
   }
   :root {
@@ -265,7 +269,7 @@ footer{text-align:center;padding:40px;font-size:.78rem;color:var(--ink3);letter-
 </style>
 </head>
 <body>
-<video class="bg-video" autoplay muted loop playsinline>
+<video class="bg-video" id="bgVideo" autoplay muted loop playsinline preload="auto">
   <source src="images/fabric-3.mp4" type="video/mp4">
 </video>
 <div class="bg-overlay"></div>
@@ -490,6 +494,16 @@ const VK_GROUP_ID = 244212664;
 
 const io = new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.a-up,.a-l,.a-r,.a-in').forEach(el=>io.observe(el));
+
+/* Видео-фон: если автоплей заблокирован — запускаем по первому клику/касанию */
+(function(){
+  const v=document.getElementById('bgVideo');
+  if(!v)return;
+  const tryPlay=()=>{ v.play().catch(()=>{}); };
+  tryPlay();
+  document.addEventListener('click', tryPlay, {once:true});
+  document.addEventListener('touchstart', tryPlay, {once:true});
+})();
 
 const WED = new Date(2027,7,26,14,0,0).getTime();
 function tick(){
